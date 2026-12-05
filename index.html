@@ -876,7 +876,45 @@ select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+/* ===== SUPABASE SETTINGS: paste your own values (Supabase dashboard > Project Settings > API) ===== */
+window.APEX_SB=window.APEX_SB||{url:"PASTE_SUPABASE_PROJECT_URL",key:"PASTE_SUPABASE_ANON_PUBLIC_KEY"};
+</script>
+<script>
 var mode='offer';
+/* ===== Supabase layer (Auth + REST + public verify RPC) ===== */
+var SB=(function(){
+ var c=window.APEX_SB||{},url=String(c.url||'').replace(/\/+$/,''),on=/^https?:\/\/\S+$/.test(url)&&url.indexOf('PASTE')<0&&!!c.key&&String(c.key).indexOf('PASTE')<0,S=null;
+ function save(){try{sessionStorage.setItem('ax_sb',JSON.stringify(S))}catch(e){}}
+ function load(){if(S)return;try{S=JSON.parse(sessionStorage.getItem('ax_sb')||'null')}catch(e){S=null}}
+ function clear(){S=null;try{sessionStorage.removeItem('ax_sb')}catch(e){}}
+ function auth(path,body){return fetch(url+'/auth/v1/'+path,{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw{code:'auth',msg:j.error_description||j.msg||j.message||'Sign-in failed'};return j})})}
+ function setS(j){S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(S&&S.email)||''};save();return S}
+ function token(){load();if(!S)return Promise.reject({code:'noauth'});if(S.exp-Date.now()>45000)return Promise.resolve(S.at);
+  return auth('token?grant_type=refresh_token',{refresh_token:S.rt}).then(function(j){return setS(j).at},function(){clear();throw{code:'noauth'}})}
+ function rest(method,path,body,extra){return token().then(function(t){var h={apikey:c.key,Authorization:'Bearer '+t,'Content-Type':'application/json'};for(var k in (extra||{}))h[k]=extra[k];
+   return fetch(url+'/rest/v1/'+path,{method:method,headers:h,body:body==null?undefined:JSON.stringify(body)})}).then(function(r){
+   if(r.status===401||r.status===403&&false){clear();if(SB.lost)SB.lost();throw{code:'noauth'}}
+   if(r.status===416||r.status===204)return [];
+   if(!r.ok)return r.text().then(function(x){throw{code:'sb_'+r.status,msg:x}});
+   return r.text().then(function(x){return x?JSON.parse(x):[]})},function(e){if(e&&e.code==='noauth'){if(SB.lost)SB.lost()}throw e})}
+ function row(rec){return{cid:rec.cid,num:rec.num||null,name:rec.name||null,status:rec.status||'published',ts:rec.ts||null,data:rec,updated_at:new Date().toISOString()}}
+ function wrap(a){return{docs:a.map(function(r){return{id:r.cid,data:function(){return r.data}}})}}
+ function page(from,acc,lim,flt){var size=Math.min(1000,lim-acc.length);if(size<=0)return Promise.resolve(wrap(acc));
+  var q='certs?select=cid,data&order=ts.desc.nullslast'+(flt?'&'+flt.f+'=eq.'+encodeURIComponent(flt.v):'');
+  return rest('GET',q,null,{'Range-Unit':'items',Range:from+'-'+(from+size-1)}).then(function(a){acc=acc.concat(a);if(a.length<size||acc.length>=lim)return wrap(acc);return page(from+size,acc,lim,flt)})}
+ function coll(lim,flt){return{limit:function(n){return coll(n,flt)},where:function(f,op,v){return coll(lim,{f:f,v:v})},get:function(){return page(0,[],lim,flt)}}}
+ var db={doc:function(p){var cid=String(p).split('/')[1];return{
+   set:function(d){return rest('POST','certs?on_conflict=cid',row(d),{Prefer:'resolution=merge-duplicates,return=minimal'}).then(function(){})},
+   get:function(){return rest('GET','certs?cid=eq.'+encodeURIComponent(cid)+'&select=cid,data').then(function(a){return{exists:a.length>0,data:function(){return a[0]&&a[0].data}}})},
+   delete:function(){return rest('DELETE','certs?cid=eq.'+encodeURIComponent(cid)).then(function(){})}}},
+  collection:function(){return coll(100000,null)}};
+ return{on:on,db:db,lost:null,
+  login:function(e,p){return auth('token?grant_type=password',{email:e,password:p}).then(setS)},
+  has:function(){load();return !!S},out:function(){clear()},
+  verify:function(id){return fetch(url+'/rest/v1/rpc/verify_certificate',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json'},body:JSON.stringify({p_id:id})}).then(function(r){if(!r.ok)throw{code:'sb'};return r.json()}).then(function(j){
+    if(!j||!j.found)return null;if(j.status==='draft')return{cid:j.cid,status:'draft',sup:j.sup||''};var rec=Object.assign({},j.record);rec.status='published';return rec})}}
+})();
+function LIM(){return SB.on?100000:1000}
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fd(v){if(!v)return '__________';var d=new Date(v+'T00:00:00');return d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
@@ -945,7 +983,7 @@ $('llogo').src=logoData;
 var tries=0,lockUntil=0,authed=false;
 function lfail(m){var c=$('lcard');$('lerr').textContent=m;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('lbtn').classList.remove('load')}
 function showApp(){authed=true;var l=$('login');l.classList.add('out');setTimeout(function(){l.hidden=true;var a=$('app');a.hidden=false;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');render();fit()},550)}
-$('lform').addEventListener('submit',function(ev){ev.preventDefault();
+$('lform').addEventListener('submit',function(ev){ev.preventDefault();if(SB.on){sbSubmit();return}
  var now=Date.now();if(now<lockUntil){lfail('Too many attempts. Try again in '+Math.ceil((lockUntil-now)/1000)+' s');return}
  var em=$('lem').value.trim().toLowerCase(),pw=$('lpw').value,b=$('lbtn');
  if(!em||!pw){lfail('Please enter your email and password');return}
@@ -956,8 +994,8 @@ $('lform').addEventListener('submit',function(ev){ev.preventDefault();
  },650)}).catch(function(){lfail('Secure sign-in is not supported in this browser')});
 });
 $('leye').onclick=function(){var i=$('lpw');i.type=i.type==='password'?'text':'password';this.setAttribute('aria-label',i.type==='password'?'Show password':'Hide password')};
-$('lo').onclick=function(){authed=false;ALL=[];try{localStorage.removeItem('ax_cache_v1')}catch(x){}$('vcard').hidden=true;$('lcard').hidden=false;try{sessionStorage.removeItem('ax_ok')}catch(x){}$('app').hidden=true;var l=$('login');l.hidden=false;void l.offsetWidth;l.classList.remove('out');$('lbtn').classList.remove('done','load');$('lpw').value='';$('lerr').textContent='';var c=$('lcard');c.style.animation='none';void c.offsetWidth;c.style.animation=''};
-try{if(sessionStorage.getItem('ax_ok')==='1'){authed=true;$('login').hidden=true;$('app').hidden=false;setTimeout(function(){fit()},0)}}catch(x){}
+$('lo').onclick=function(){SB.out();authed=false;ALL=[];try{localStorage.removeItem('ax_cache_v1')}catch(x){}$('vcard').hidden=true;$('lcard').hidden=false;try{sessionStorage.removeItem('ax_ok')}catch(x){}$('app').hidden=true;var l=$('login');l.hidden=false;void l.offsetWidth;l.classList.remove('out');$('lbtn').classList.remove('done','load');$('lpw').value='';$('lerr').textContent='';var c=$('lcard');c.style.animation='none';void c.offsetWidth;c.style.animation=''};
+try{if(sessionStorage.getItem('ax_ok')==='1'&&(!SB.on||SB.has())){authed=true;$('login').hidden=true;$('app').hidden=false;setTimeout(function(){fit()},0)}}catch(x){}
 var BASE='https://claude.ai/artifact/LcQfsZTsy8Qs1Hhpk6fz7e';
 $('vlogo').src=logoData;$('alogo').src=logoData;
 function getDb(){return(window.claude&&claude.use)?claude.use('db').catch(function(){return null}):Promise.resolve(null)}
@@ -984,9 +1022,9 @@ function doVerify(){var raw=$('vnum').value.trim().toUpperCase();$('verr').textC
  if(!/^[A-Z0-9-]{1,40}$/.test(raw)){verr('Enter a valid Intern ID');return}
  var mm=/^APL-(\d{4})-0*(\d+)$/.exec(raw);if(mm)raw='APL-'+mm[1]+'-'+(mm[2].length<2?'0'+mm[2]:mm[2]);else if(/^\d{1,5}$/.test(raw)){var nn=String(parseInt(raw,10));raw='APL-'+new Date().getFullYear()+'-'+(nn.length<2?'0'+nn:nn)}
  var b=$('vbtn');b.classList.remove('done');b.classList.add('load');
- getDb().then(function(db){if(!db)throw{code:'nodb'};
+ (SB.on?SB.verify(raw):getDb().then(function(db){if(!db)throw{code:'nodb'};
   if(/^\d{6}$/.test(raw))return db.collection('certs').where('num','==',raw).get().then(function(q){return q.docs.length?q.docs[0].data():null});
-  return db.doc('certs/'+raw).get().then(function(d){return d.exists?d.data():null})})
+  return db.doc('certs/'+raw).get().then(function(d){return d.exists?d.data():null})}))
  .then(function(r){setTimeout(function(){if(!r)verr(MODE==='local'?'No matching certificate on this device. Online verification needs shared storage, so please open this page inside Claude to verify.':'No certificate found for this number. Please check it and try again.');else if(r.status==='draft')showPending(r);else showRec(r)},450)})
  .catch(function(e){verr(e&&e.code==='nodb'?'Verification needs you to be signed in to Claude. Please sign in and open this link again.':'Could not verify right now. Please try again.')})}
 function dlCert(){if(!VREC)return;snap={};ids.forEach(function(k){snap[k]=$(k).value});ids.forEach(function(k){if(VREC[k]!==undefined)$(k).value=VREC[k]});pm=mode;mode='cert';$('app').hidden=false;render();document.title='Internship Certificate - '+VREC.name;window.print()}
@@ -1048,7 +1086,7 @@ function writeRetry(db,r,t){t=t||0;return db.doc('certs/'+r.cid).set(r).catch(fu
 function setP(n,t){$('bpi').style.width=(t?n/t*100:0)+'%';$('bsum').textContent='Saving '+n+' of '+t+'...'}
 $('bgo').onclick=function(){var todo=BULK.filter(function(x){return !x.ok&&!x.skip});if(!todo.length)return;var b=this;b.disabled=true;$('bfile').disabled=true;$('bpb').hidden=false;setP(0,todo.length);
  getDb().then(function(db){if(!db)throw{code:'nodb'};
-  return db.collection('certs').limit(1000).get().then(function(q){var used={};q.docs.forEach(function(d){var x=d.data();if(x&&x.num)used[x.num]=1});BULK.forEach(function(x){if(x.rec.num)used[x.rec.num]=1});var yr=new Date().getFullYear();var seen={};q.docs.forEach(function(d){var x=d.data();if(x)seen[keyOf(x)]=1});todo=todo.filter(function(x){var k=keyOf(x.rec);if(seen[k]){x.skip=true;return false}seen[k]=1;return true});
+  return db.collection('certs').limit(LIM()).get().then(function(q){var used={};q.docs.forEach(function(d){var x=d.data();if(x&&x.num)used[x.num]=1});BULK.forEach(function(x){if(x.rec.num)used[x.rec.num]=1});var yr=new Date().getFullYear();var seen={};q.docs.forEach(function(d){var x=d.data();if(x)seen[keyOf(x)]=1});todo=todo.filter(function(x){var k=keyOf(x.rec);if(seen[k]){x.skip=true;return false}seen[k]=1;return true});
    var mx=0;q.docs.forEach(function(d){var x=d.data(),m=x&&/^APL-(\d{4})-(\d+)$/.exec(x.cid||'');if(m&&+m[1]===yr&&+m[2]>mx)mx=+m[2]});todo.forEach(function(x){if(!x.rec.cid){mx++;x.rec.cid='APL-'+yr+'-'+(mx<10?'0'+mx:mx);x.rec.num=x.rec.cid.replace(/\D/g,'').slice(-6)}});todo.forEach(function(x){x.rec.status=$('bpub').checked?'published':'draft'});
    return pool(todo,5,function(x){x.rec.ts=Date.now();return writeRetry(db,x.rec).then(function(){x.ok=true})},function(n){setP(n,todo.length)})})})
  .then(function(fails){var ok=BULK.filter(function(x){return x.ok}).length;$('bsum').textContent=ok+' of '+BULK.length+' interns saved.'+(BULK.some(function(x){return x.skip})?' '+BULK.filter(function(x){return x.skip}).length+' duplicates skipped (already saved).':'')+(fails.length?' '+fails.length+' failed. Press Retry to try them again.':' All done. Now download the ID list.');b.textContent=fails.length?'Retry failed':'Import all';b.disabled=!fails.length;$('bcsv').disabled=!ok;$('bofr').disabled=!ok;$('bfile').disabled=false;loadStats()})
@@ -1058,7 +1096,7 @@ var ALL=[];
 function showList(){var q=$('lq').value.trim().toLowerCase(),res=ALL.filter(function(r){return !q||String(r.name).toLowerCase().indexOf(q)>-1||String(r.cid).toLowerCase().indexOf(q)>-1}),h='<div>'+ALL.length+' saved'+(q?', '+res.length+' match':'')+'</div>';
  res.slice(0,25).forEach(function(r){var i=ALL.indexOf(r);h+='<div class="rw"><span>'+esc(r.name)+'<br><small>'+esc(r.cid)+'</small></span><span><button data-i="'+i+'" data-a="pdf">PDF</button> <button data-i="'+i+'" data-a="edit">Edit</button></span></div>'});
  if(res.length>25)h+='<div>Showing the first 25. Search to narrow down.</div>';$('llist').innerHTML=h}
-$('lload').onclick=function(){$('llist').textContent='Loading...';getDb().then(function(db){if(!db)throw 0;return db.collection('certs').limit(1000).get()}).then(function(q){ALL=q.docs.map(function(d){return d.data()}).filter(Boolean).sort(function(a,b){return(b.ts||0)-(a.ts||0)});showList()}).catch(function(){$('llist').textContent='Could not load. Please try again.'})};
+$('lload').onclick=function(){$('llist').textContent='Loading...';getDb().then(function(db){if(!db)throw 0;return db.collection('certs').limit(LIM()).get()}).then(function(q){ALL=q.docs.map(function(d){return d.data()}).filter(Boolean).sort(function(a,b){return(b.ts||0)-(a.ts||0)});showList()}).catch(function(){$('llist').textContent='Could not load. Please try again.'})};
 $('lq').addEventListener('input',showList);
 function dlRec(r){var sn={};ids.forEach(function(k){sn[k]=$(k).value});ids.forEach(function(k){if(r[k]!==undefined)$(k).value=r[k]});var p2=mode;mode='cert';render();return pdfDownload('Internship_Certificate_'+safe(r.name)+'.pdf').catch(function(e){$('dls').textContent=dlErr(e)}).then(function(){ids.forEach(function(k){$(k).value=sn[k]});setMode(p2)})}
 $('llist').onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=ALL[+b.dataset.i];if(!r)return;if(b.dataset.a==='edit'){ids.forEach(function(k){if(r[k]!==undefined)$(k).value=r[k]});render()}else{b.disabled=true;b.textContent='...';dlRec(r).then(function(){b.disabled=false;b.textContent='PDF'})}};
@@ -1095,7 +1133,7 @@ window.addEventListener('resize',function(){if(zauto&&!$('app').hidden)fit()});
 (function(){var T=THEMES,sw=$('sws').querySelectorAll('button');sw.forEach(function(b){var t=T[b.dataset.t];b.style.setProperty('--a',t.p);b.style.setProperty('--b',t.g);b.onclick=function(){$('th').value=b.dataset.t;sw.forEach(function(x){x.classList.toggle('on',x===b)});render()}})})();
 function cnt(id,v){var el=$(id);if(!/^\d+\+?$/.test(String(v))){el.textContent=v;return}var n=parseInt(v,10),pl=/\+$/.test(String(v)),t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/700);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p===1&&pl?'+':'');if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
 $('hdate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-function loadStats(){return getDb().then(function(db){if(!db)throw 0;return db.collection('certs').limit(1000).get()}).then(function(q){
+function loadStats(){return getDb().then(function(db){if(!db)throw 0;return db.collection('certs').limit(LIM()).get()}).then(function(q){
  ALL=q.docs.map(function(d){return d.data()}).filter(Boolean).sort(function(a,b){return(b.ts||0)-(a.ts||0)});
  var now=new Date(),m=0;ALL.forEach(function(r){var d=new Date(r.ts||0);if(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear())m++});
  if(!boundCid&&(!$('name').value.trim()||byCid($('cid').value.trim()))){$('cid').value=newId();render()}
@@ -1109,7 +1147,7 @@ function applyTheme(t){if(t)document.documentElement.setAttribute('data-theme',t
 try{var _tt=localStorage.getItem('ax_theme');if(_tt)applyTheme(_tt)}catch(x){}
 $('thm').onclick=function(){var cur=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),nx=cur==='dark'?'light':'dark';applyTheme(nx);try{localStorage.setItem('ax_theme',nx)}catch(x){}};
 (function(){var _sa=showApp;showApp=function(){skOn();_sa();loadCache();setTimeout(loadStats,300)}})();
-try{if(sessionStorage.getItem('ax_ok')==='1'){skOn();loadCache();setTimeout(loadStats,200)}}catch(x){}
+try{if(sessionStorage.getItem('ax_ok')==='1'&&(!SB.on||SB.has())){skOn();loadCache();setTimeout(loadStats,200)}}catch(x){}
 var boundCid=null,RP=1,RS=25,SEL={};
 function toast(m,t){var e=$('toast');e.textContent=m;e.className='on '+(t||'');clearTimeout(e._t);e._t=setTimeout(function(){e.className=''},4200)}
 function keyOf(r){return String(r.name||'').trim().toLowerCase().replace(/\s+/g,' ')+'|'+(r.start||'')+'|'+(r.end||'')}
@@ -1173,7 +1211,7 @@ var LOADING=false,LOADERR=false,lastSync=0,_sv,_ls;
 function setSave(st,m){var p=$('spill'),t=$('spt');if(!p)return;clearTimeout(_sv);p.className='pill'+(st==='saving'?' sv':st==='error'?' er':'');t.textContent=st==='saving'?'Saving\u2026':st==='saved'?'Saved \u2713 '+m:st==='error'?'Not saved':'Auto-save on';if(st==='saved')_sv=setTimeout(function(){setSave('idle')},3500)}
 function saveCache(){try{var j=JSON.stringify({t:Date.now(),d:ALL});if(j.length<3e6)localStorage.setItem('ax_cache_v1',j)}catch(x){}}
 function loadCache(){try{var c=JSON.parse(localStorage.getItem('ax_cache_v1')||'null');if(c&&c.d&&c.d.length&&!ALL.length){ALL=c.d;lastSync=c.t;paintStats();skOff();syncUI('cache')}}catch(x){}}
-function fetchAll(){LOADING=true;return getDb().then(function(db){if(!db)throw{code:'nodb'};return db.collection('certs').limit(1000).get()}).then(function(q){ALL=q.docs.map(function(d){return d.data()}).filter(Boolean).sort(function(a,b){return(b.ts||0)-(a.ts||0)});lastSync=Date.now();LOADING=false;LOADERR=false;saveCache();return ALL},function(e){LOADING=false;throw e})}
+function fetchAll(){LOADING=true;return getDb().then(function(db){if(!db)throw{code:'nodb'};return db.collection('certs').limit(LIM()).get()}).then(function(q){ALL=q.docs.map(function(d){return d.data()}).filter(Boolean).sort(function(a,b){return(b.ts||0)-(a.ts||0)});lastSync=Date.now();LOADING=false;LOADERR=false;saveCache();return ALL},function(e){LOADING=false;throw e})}
 function syncUI(st){var el=$('sync'),t=$('synct');if(!el)return;LOADERR=(st==='err');el.className='sync '+(st==='loading'?'loading':st==='err'?'err':'');
  var tm=lastSync?new Date(lastSync).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';
  t.textContent=st==='loading'?'Syncing\u2026':st==='err'?(ALL.length?'Offline \u2013 showing saved copy':'Could not load'):st==='cache'?'Saved copy '+tm:'Synced '+tm}
@@ -1231,7 +1269,7 @@ function getDb(){if(_dbp)return _dbp;_dbp=new Promise(function(res){var done=fal
  if(!(window.claude&&claude.use)){fin(null);return}
  var t=setTimeout(function(){fin(null)},6000);claude.use('db').then(function(d){clearTimeout(t);fin(d)},function(){clearTimeout(t);fin(null)})});return _dbp}
 function setModeUI(){var loc=MODE==='local',c=$('mchip'),mb=$('modebar'),n=LOC.count();if(!c||!mb)return;
- c.className='mchip '+(loc?'loc':'cld');c.innerHTML='<i></i>'+(loc?'This device':'Cloud');
+ c.className='mchip '+(loc?'loc':'cld');c.innerHTML='<i></i>'+(loc?'This device':MODE==='supabase'?'Supabase':'Cloud');
  if(loc){mb.hidden=false;mb.className='modebar';$('mbt').innerHTML='<b>Local mode.</b> Records are saved on this device only, because shared cloud storage is not available in this view. Open the page inside Claude to use the cloud database.';$('mbk').hidden=false;$('mrsb').hidden=false;$('mup').hidden=true}
  else if(n>0){mb.hidden=false;mb.className='modebar cld';$('mbt').innerHTML='<b>'+n+' record'+(n>1?'s are':' is')+' saved on this device.</b> Upload '+(n>1?'them':'it')+' to the shared cloud database?';$('mbk').hidden=true;$('mrsb').hidden=true;$('mup').hidden=false}
  else mb.hidden=true}
@@ -1289,6 +1327,14 @@ function fitCert(){if(mode!=='cert')return;var nm=document.querySelector('#paper
  if(nm.offsetWidth>box){nm.style.whiteSpace='normal';nm.style.display='block';nm.style.fontSize='42px'}}
 (function(){var o=render;render=function(){o();try{fitCert()}catch(x){}}})();
 try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){try{render()}catch(x){}})}catch(x){}
+function sbSubmit(){var now=Date.now();if(now<lockUntil){lfail('Too many attempts. Try again in '+Math.ceil((lockUntil-now)/1000)+' s');return}
+ var em=$('lem').value.trim(),pw=$('lpw').value,b=$('lbtn');if(!em||!pw){lfail('Please enter your email and password');return}
+ $('lerr').textContent='';b.classList.add('load');
+ SB.login(em,pw).then(function(){tries=0;b.classList.remove('load');b.classList.add('done');try{sessionStorage.setItem('ax_ok','1')}catch(x){}setTimeout(showApp,550)},function(e){tries++;
+  if(tries>=5){lockUntil=Date.now()+30000;tries=0;lfail('Too many attempts. Try again in 30 s')}else lfail(e&&e.code==='auth'?'Incorrect email or password':'Could not reach Supabase. Check your connection and the project URL.')})}
+SB.lost=function(){if(!authed)return;authed=false;ALL=[];try{sessionStorage.removeItem('ax_ok')}catch(x){}$('app').hidden=true;var l=$('login');l.hidden=false;l.classList.remove('out');$('lcard').hidden=false;$('vcard').hidden=true;$('lbtn').classList.remove('done','load');$('lerr').textContent='Your session has expired. Please sign in again.'};
+(function(){var o=getDb;getDb=function(){if(SB.on){MODE='supabase';if(!_dbp){_dbp=Promise.resolve(SB.db);setModeUI()}return _dbp}return o()}})();
+if(SB.on){$('lforgot').onclick=function(){$('lerr').style.color='';$('lerr').textContent='To reset the password, open Supabase > Authentication > Users and send a password reset.'}}
 render();
 </script>
 </body>
