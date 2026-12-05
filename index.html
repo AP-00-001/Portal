@@ -575,54 +575,215 @@ select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;
 #login.pro .lbtn .rip{background:rgba(255,255,255,.4)}
 #login.pro .pout .rip{background:rgba(10,42,94,.15)}
 @media(prefers-reduced-motion:reduce){.rip,.vin,#zw.sw,#rbody tr,.mbox,.side>.sc,.modebar,.appbar .brand img,#login.pro .orb,#login.pro .lbadge2,#login.pro .lbadge2:after{animation:none !important}}
+#login.pro[hidden],#app[hidden],.lcard[hidden]{display:none !important}
+#login.pro{grid-template-rows:minmax(max-content,1fr)}
+#login.pro .lbrand{flex-shrink:0}
+@media(max-width:900px){
+ #login.pro{display:block;grid-template-rows:none}
+ #login.pro .lbrand{display:flex;min-height:96px}
+ #login.pro .lside{display:block;padding:18px 14px 28px;min-height:0}
+ #login.pro .lcard{margin:0 auto}
+}
+
+/* ============ LOGIN v3 (software-company style) ============ */
+#login.v3{position:fixed;inset:0;display:block;padding:0;background:#050d1f;color:#fff;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Montserrat','Segoe UI',system-ui,sans-serif}
+#login.v3[hidden]{display:none !important}
+#login.v3 .lg-bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#login.v3 .aur{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+#login.v3 .a1{width:540px;height:540px;background:#1a73e8;opacity:.55;left:-150px;top:-170px;animation:f1 18s ease-in-out infinite}
+#login.v3 .a2{width:480px;height:480px;background:#c6a052;opacity:.34;right:-130px;bottom:-150px;animation:f2 22s ease-in-out infinite}
+#login.v3 .a3{width:400px;height:400px;background:#7c3aed;opacity:.3;left:38%;top:28%;animation:f3 26s ease-in-out infinite}
+#login.v3 .lg-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 38% 42%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 38% 42%,#000 15%,transparent 72%);animation:gpan 40s linear infinite}
+@keyframes gpan{to{background-position:280px 280px}}
+#login.v3 #lpart{position:absolute;inset:0}
+#login.v3 .lg-wrap{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#login.v3 .lg-hero{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:max(40px,env(safe-area-inset-top)) 56px 34px}
+#login.v3 .lg-brand{display:flex;align-items:center;gap:14px;animation:fup .7s both}
+#login.v3 .lg-logo{width:62px;height:62px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:flt 6s ease-in-out infinite;flex:none}
+#login.v3 .lg-logo img{width:48px;height:auto;display:block}
+#login.v3 .lg-name b{display:block;font:700 18px/1.2 'Playfair Display',Georgia,serif;color:#fff}
+#login.v3 .lg-name span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+#login.v3 .lg-hero h1{margin:0 0 16px;font:700 clamp(30px,3.7vw,52px)/1.13 'Playfair Display',Georgia,serif;color:#fff;animation:fup .8s .1s both}
+#login.v3 .lg-rot{display:inline-block;height:1.13em;overflow:hidden;vertical-align:bottom;color:#e6c566;min-width:6.2em}
+#login.v3 .lgw{display:block;animation:rot 9s cubic-bezier(.7,0,.2,1) infinite}
+#login.v3 .lgw b{display:block;height:1.13em;font-weight:700;white-space:nowrap}
+@keyframes rot{0%,26%{transform:translateY(0)}33%,59%{transform:translateY(-1.13em)}66%,92%{transform:translateY(-2.26em)}100%{transform:translateY(-3.39em)}}
+#login.v3 .lg-hero p{margin:0 0 18px;max-width:470px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.76);animation:fup .8s .2s both}
+#login.v3 .lg-chips{display:flex;flex-wrap:wrap;gap:8px;animation:fup .8s .3s both}
+#login.v3 .lg-chips span{padding:6px 13px;border-radius:999px;font-size:12px;font-weight:500;color:rgba(255,255,255,.86);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+#login.v3 .lg-demo{position:relative;height:270px;max-width:560px;margin-top:30px}
+#login.v3 .dm{position:absolute;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.35);animation:bob 7s ease-in-out infinite,fup .9s both}
+@keyframes bob{50%{transform:translateY(-9px)}}
+#login.v3 .dm1{left:0;top:6px;width:236px;padding:12px;transform:rotate(-3deg);animation-delay:0s,.4s}
+#login.v3 .mc{position:relative;background:#fbf7ea;border:2px solid #c6a052;border-radius:8px;padding:14px 12px 12px;text-align:center;color:#0a1f44}
+#login.v3 .mc-t{font:700 15px 'Playfair Display',Georgia,serif;letter-spacing:.14em}
+#login.v3 .mc-s{font-size:6.5px;letter-spacing:.3em;color:#b8902f;margin-top:2px}
+#login.v3 .mc-n{font:400 19px 'Great Vibes','Brush Script MT',cursive;margin:10px 0 6px}
+#login.v3 .mc-l{height:3px;border-radius:2px;background:#d8cba3;margin:5px 14px}
+#login.v3 .mc-l.s{margin:5px 36px}
+#login.v3 .mc-seal{position:absolute;right:10px;bottom:10px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e3a1,#c6a052 60%,#8a6a24)}
+#login.v3 .dm2{right:8px;top:0;width:200px;padding:14px 16px;animation-delay:1.2s,.55s}
+#login.v3 .dm2 small,#login.v3 .dm4 small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+#login.v3 .dm2 b{display:block;font:700 30px/1.1 'Montserrat',sans-serif;margin:3px 0 4px;color:#fff}
+#login.v3 .spark{width:100%;height:34px;display:block}
+#login.v3 .spark polyline{fill:none;stroke:#e6c566;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw 2.4s .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#login.v3 .dm3{left:140px;bottom:14px;padding:11px 16px 11px 12px;display:flex;align-items:center;gap:11px;animation-delay:2s,.7s}
+#login.v3 .dm3 .ok{width:30px;height:30px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-style:normal;font-weight:700;animation:pop 2.8s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:scale(1)}8%{transform:scale(1.22)}16%{transform:scale(1)}}
+#login.v3 .dm3 b{display:block;font-size:14px}#login.v3 .dm3 small{font-size:11px;color:rgba(255,255,255,.65)}
+#login.v3 .dm4{right:0;bottom:0;width:216px;padding:13px 15px;animation-delay:.6s,.85s}
+#login.v3 .dm4 .bar{height:7px;border-radius:6px;background:rgba(255,255,255,.14);margin:9px 0 7px;overflow:hidden}
+#login.v3 .dm4 .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#e6c566,#c6a052);animation:fillb 4.5s ease-in-out infinite}
+@keyframes fillb{0%{width:4%}70%,100%{width:100%}}
+#login.v3 .dm4 span{font-size:12px;color:rgba(255,255,255,.8)}
+#login.v3 .lg-trust{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+#login.v3 .lg-form{display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 40px 28px}
+#login.v3 .lg-card{width:min(100%,432px);background:#fff;color:#0f172a;border-radius:22px;padding:36px 34px 28px;box-shadow:0 34px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);animation:cin .9s cubic-bezier(.2,.8,.2,1) both}
+#login.v3 .lg-card.shake{animation:shk .5s}
+#login.v3 .lg-card[hidden]{display:none}
+#login.v3 .lg-ttl{font:700 28px/1.2 'Playfair Display',Georgia,serif;color:#0f172a}
+#login.v3 .lg-sub{margin:8px 0 24px;font-size:14px;line-height:1.55;color:#64748b}
+#login.v3 .lg-f{margin-bottom:15px}
+#login.v3 .lg-f label{display:block;margin:0 0 7px;font-size:13px;font-weight:600;color:#0f172a;letter-spacing:0;text-transform:none}
+#login.v3 .lg-i{position:relative}
+#login.v3 .lg-i>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#94a3b8;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .2s}
+#login.v3 .lg-i:focus-within>svg{stroke:#0a2a5e}
+#login.v3 .lg-i input{width:100%;height:50px;padding:0 46px 0 44px;border:1.5px solid #dfe4ec;border-radius:12px;background:#f8fafc;color:#0f172a;font:500 15px inherit;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+#login.v3 .lg-i input::placeholder{color:#94a3b8}
+#login.v3 .lg-i input:focus{border-color:#0a2a5e;background:#fff;box-shadow:0 0 0 4px rgba(10,42,94,.13)}
+#login.v3 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:transparent;border-radius:8px;cursor:pointer;display:grid;place-items:center;padding:0}
+#login.v3 .eye svg{position:static;transform:none;width:18px;height:18px;stroke:#64748b;fill:none;stroke-width:1.8}
+#login.v3 .lg-caps{margin-top:6px;font-size:12px;color:#b45309}
+#login.v3 .lg-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 16px}
+#login.v3 .lg-chk{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:13px;font-weight:500;color:#475569;cursor:pointer;letter-spacing:0;text-transform:none}
+#login.v3 .lg-chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;padding:0;border:1.5px solid #cbd5e1;border-radius:5px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:all .15s}
+#login.v3 .lg-chk input:checked{background:#0a2a5e;border-color:#0a2a5e}
+#login.v3 .lg-chk input:checked:after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+#login.v3 .lg-lnk{background:none;border:0;padding:0;color:#0a2a5e;font:600 13px inherit;cursor:pointer}
+#login.v3 .lg-lnk:hover{text-decoration:underline}
+#login.v3 .lg-lnk.pc{display:block;margin:20px auto 0}
+#login.v3 .lg-err{margin:0 0 12px;font-size:13px;color:#dc2626}
+#login.v3 .lg-err:empty{display:none}
+#login.v3 .lg-btn{position:relative;overflow:hidden;width:100%;height:50px;border:0;border-radius:12px;cursor:pointer;color:#fff;font:600 15px inherit;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(120deg,#0a2a5e,#1a4fa0,#0a2a5e);background-size:200% 100%;animation:gshift 6s ease infinite;box-shadow:0 12px 26px rgba(10,42,94,.36);transition:transform .2s,box-shadow .2s}
+@keyframes gshift{50%{background-position:100% 0}}
+#login.v3 .lg-btn:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(10,42,94,.45)}
+#login.v3 .lg-btn:active{transform:translateY(0)}
+#login.v3 .lg-btn .arr{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#login.v3 .lg-btn:hover .arr{transform:translateX(4px)}
+#login.v3 .lg-btn .t,#login.v3 .lg-btn .arr{transition:opacity .2s}
+#login.v3 .lg-btn .sp,#login.v3 .lg-btn .ck{position:absolute;left:50%;top:50%;opacity:0;transition:opacity .2s}
+#login.v3 .lg-btn .sp{width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spn .7s linear infinite}
+#login.v3 .lg-btn .ck{transform:translate(-50%,-50%) scale(.3);font-size:24px}
+#login.v3 .lg-btn.load .t,#login.v3 .lg-btn.load .arr,#login.v3 .lg-btn.done .t,#login.v3 .lg-btn.done .arr{opacity:0}
+#login.v3 .lg-btn.load .sp{opacity:1}
+#login.v3 .lg-btn.done{background:linear-gradient(135deg,#22c55e,#16a34a);animation:none}
+#login.v3 .lg-btn.done .ck{opacity:1;transform:translate(-50%,-50%) scale(1);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+#login.v3 .lg-or{display:flex;align-items:center;gap:12px;margin:20px 0;color:#94a3b8;font-size:12px}
+#login.v3 .lg-or:before,#login.v3 .lg-or:after{content:"";flex:1;height:1px;background:#e2e8f0}
+#login.v3 .lg-out{position:relative;overflow:hidden;width:100%;height:48px;border:1.5px solid #dfe4ec;border-radius:12px;background:#fff;color:#0f172a;font:600 14px inherit;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+#login.v3 .lg-out:hover{border-color:#0a2a5e;background:#f8fafc;transform:translateY(-1px)}
+#login.v3 .lg-out svg{width:18px;height:18px;stroke:#0a2a5e;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#login.v3 .lg-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0 0;font-size:12px;color:#94a3b8}
+#login.v3 .lg-note svg{width:14px;height:14px;stroke:#94a3b8;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#login.v3 .vn{color:#0f172a}#login.v3 .vr{color:#64748b}
+#login.v3 .vbadge{color:#15803d;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.4)}
+#login.v3 .vd{border-top-color:#e2e8f0;margin:0 0 4px}
+#login.v3 .vd>div{border-bottom-color:#e2e8f0}
+#login.v3 .vd dt{color:#64748b}#login.v3 .vd dd{color:#0f172a}
+#login.v3 .vact .dl{color:#0a1f44}
+#login.v3 .lnk{color:#0a2a5e;display:block;margin:14px auto 0;font-weight:600}
+#login.v3 .rip{background:rgba(255,255,255,.4)}#login.v3 .lg-out .rip{background:rgba(10,42,94,.15)}
+/* ---- responsive: laptops, tablets, phones ---- */
+@media(max-width:1180px){#login.v3 .lg-hero{padding:max(36px,env(safe-area-inset-top)) 38px 30px}#login.v3 .lg-form{padding:28px 28px}#login.v3 .lg-demo{transform:scale(.9);transform-origin:left top;height:250px}}
+@media(max-height:760px) and (min-width:961px){#login.v3 .lg-demo{display:none}#login.v3 .lg-card{padding:28px 30px 22px}#login.v3 .lg-sub{margin-bottom:18px}#login.v3 .lg-or{margin:16px 0}#login.v3 .lg-note{margin-top:16px}}
+@media(max-width:960px){
+ #login.v3 .lg-wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+ #login.v3 .lg-hero{padding:max(22px,env(safe-area-inset-top)) 22px 6px;gap:0}
+ #login.v3 .lg-mid,#login.v3 .lg-trust{display:none}
+ #login.v3 .lg-form{padding:18px 16px 36px;align-items:flex-start}
+ #login.v3 .lg-card{margin:0 auto;padding:28px 22px 24px;border-radius:20px}
+ #login.v3 .lg-ttl{font-size:25px}
+}
+@media(max-width:380px){#login.v3 .lg-card{padding:24px 16px 20px}#login.v3 .lg-form{padding:14px 10px 28px}#login.v3 .lg-row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#login.v3 *{animation:none !important;transition:none !important}}
+
+.stchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.stchip:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stchip.pb{background:rgba(34,197,94,.13);color:#16a34a;border-color:rgba(34,197,94,.3)}
+.stchip.dr{background:rgba(245,158,11,.14);color:#d97706;border-color:rgba(245,158,11,.35)}
+.stchip.nw{background:rgba(127,127,127,.14);color:var(--mu);border-color:var(--bd)}
+.chip2.dr{background:rgba(245,158,11,.15);color:#d97706}.chip2.dr:before{background:#f59e0b}
+.chk2{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--tx);cursor:pointer;margin:0}
+.chk2 input{width:16px;height:16px;accent-color:var(--ac)}
+#rflt{padding:11px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--card);color:var(--tx);font:inherit;font-size:14px}
+#login.v3 .vpend{margin:18px 0 4px;padding:22px 20px;border-radius:16px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);text-align:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+#login.v3 .vpi{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:rgba(245,158,11,.2);display:grid;place-items:center}
+#login.v3 .vpi svg{width:26px;height:26px;stroke:#d97706;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:hrg 3s ease-in-out infinite}
+@keyframes hrg{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}
+#login.v3 .vpt{font:700 19px 'Playfair Display',Georgia,serif;color:#0f172a}
+#login.v3 .vpend p{margin:8px 0 0;font-size:13.5px;line-height:1.65;color:#475569}
+#login.v3 .vpend b{color:#0f172a}
+#login.v3 .vsup{display:inline-flex;margin-top:14px;padding:10px 18px;border-radius:10px;background:#0a2a5e;color:#fff;font-weight:600;font-size:13px;text-decoration:none}
+#login.v3 .vsupt{margin-top:12px;font-size:13px;font-weight:600;color:#0f172a}
+.stchip[hidden],.go[hidden],.sec2[hidden]{display:none !important}
+#paper,#paper *{hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}
+#paper .cf{height:1123px;overflow:hidden}
+#paper .nmx{text-wrap:balance;max-width:100%;white-space:nowrap}
+#paper .tx{text-wrap:balance}
+#paper .meta3{align-items:stretch}
+#paper .meta3>div{display:flex;flex-direction:column;justify-content:center}
+#paper .meta3 b{text-wrap:balance;line-height:1.4}
 </style>
 </head>
 <body>
-<div id="login" class="pro">
- <div class="lbg"><div id="lpart"></div></div>
- <aside class="lbrand"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
-  <div class="lbtop"><span class="lbadge2"><img id="llogo" alt="ApexLark"></span></div>
-  <div class="lbmid">
-   <div class="eyebrow">Document Studio</div>
-   <h1>Internship documents,<br>done professionally.</h1>
-   <p>Create offer letters and certificates, manage every intern record, and let anyone verify authenticity online.</p>
-   <ul class="lfeat">
-    <li style="animation-delay:.15s"><i><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><div><b>Offer letters &amp; certificates</b><span>Print-ready PDFs in seconds</span></div></li>
-    <li style="animation-delay:.25s"><i><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></i><div><b>Bulk import</b><span>Add hundreds of interns from Excel at once</span></div></li>
-    <li style="animation-delay:.35s"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></i><div><b>Instant verification</b><span>Confirm any certificate by its Intern ID</span></div></li>
-    <li style="animation-delay:.45s"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2.2.6 4 2.2 4 5.2"/></svg></i><div><b>Private records</b><span>Admin-only access to all intern data</span></div></li>
-   </ul>
-  </div>
-  <div class="lbtm"><span>MSME Registered &middot; Udyam Reg. No. UDYAM-MH-26-1138302</span><span>&copy; <b id="lyr"></b> ApexLark</span></div>
- </aside>
- <main class="lside">
-  <div class="lcard" id="lcard">
-   <h2>Sign in</h2>
-   <p class="lsub">Welcome back. Please enter your details to continue.</p>
-   <form id="lform" novalidate>
-    <div class="pf"><label for="lem">Email address</label><div class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="lem" type="email" placeholder="name@company.com" autocomplete="username"></div></div>
-    <div class="pf"><label for="lpw">Password</label><div class="pi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="lpw" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="eye" id="leye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-    <div class="prow"><span class="sec3"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Secure sign-in</span><button type="button" class="plnk" id="lforgot">Forgot password?</button></div>
-    <div class="lerr" id="lerr" role="alert"></div>
-    <button class="lbtn" id="lbtn" type="submit"><span class="t">Sign in</span><i class="sp"></i><b class="ck">&#10003;</b></button>
-   </form>
-   <div class="por"><span>or</span></div>
-   <button type="button" class="pout" id="lvf"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Verify a certificate</button>
-   <p class="pnote"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Authorised access only. Activity may be monitored.</p>
-  </div>
-  <div class="lcard" id="vcard" hidden>
-   <img id="vlogo" alt="" style="display:none">
-   <h2>Verify certificate</h2>
-   <p class="lsub">Enter the Intern ID printed on the certificate (for example APL-2026-01) to confirm that it is genuine.</p>
-   <form id="vform" novalidate>
-    <div class="pf"><label for="vnum">Intern ID</label><div class="pi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="vnum" type="text" placeholder="e.g. APL-2026-01" autocomplete="off" autocapitalize="characters"></div></div>
-    <div class="lerr" id="verr" role="alert"></div>
-    <button class="lbtn" id="vbtn" type="submit"><span class="t">Verify certificate</span><i class="sp"></i><b class="ck">&#10003;</b></button>
-   </form>
-   <div id="vres"></div>
-   <button type="button" class="plnk pc" id="vback">&larr; Back to sign in</button>
-  </div>
- </main>
+<div id="login" class="v3">
+ <div class="lg-bg"><i class="aur a1"></i><i class="aur a2"></i><i class="aur a3"></i><div class="lg-grid"></div><div id="lpart"></div></div>
+ <div class="lg-wrap">
+  <section class="lg-hero">
+   <div class="lg-brand"><span class="lg-logo"><img id="llogo" alt="ApexLark"></span><span class="lg-name"><b>Document Studio</b><span>by ApexLark</span></span></div>
+   <div class="lg-mid">
+    <h1>Create <span class="lg-rot"><span class="lgw"><b>offer letters</b><b>certificates</b><b>verified IDs</b><b>offer letters</b></span></span><br>in seconds.</h1>
+    <p>The all-in-one workspace for internship documents. Generate, bulk-import, download and verify, all in one secure place.</p>
+    <div class="lg-chips"><span>Bulk import</span><span>PDF export</span><span>Online verification</span><span>Private records</span></div>
+    <div class="lg-demo" aria-hidden="true">
+     <div class="dm dm1"><div class="mc"><div class="mc-t">CERTIFICATE</div><div class="mc-s">OF INTERNSHIP</div><div class="mc-n">Priya Deshmukh</div><div class="mc-l"></div><div class="mc-l s"></div><span class="mc-seal"></span></div></div>
+     <div class="dm dm2"><small>Interns managed</small><b id="lgc">0</b><svg class="spark" viewBox="0 0 120 34"><polyline points="0,28 20,22 40,24 60,13 80,17 100,7 120,3"/></svg></div>
+     <div class="dm dm3"><i class="ok">&#10003;</i><div><b>Verified</b><small>APL-2026-01</small></div></div>
+     <div class="dm dm4"><small>Bulk import</small><div class="bar"><i></i></div><span>500 interns &middot; 1 click</span></div>
+    </div>
+   </div>
+   <div class="lg-trust"><span>MSME Registered &middot; Udyam Reg. No. UDYAM-MH-26-1138302</span><span>&copy; <b id="lyr"></b> ApexLark</span></div>
+  </section>
+  <section class="lg-form">
+   <div class="lg-card" id="lcard">
+    <div class="lg-ttl">Welcome back</div>
+    <p class="lg-sub">Sign in to your Document Studio workspace.</p>
+    <form id="lform" novalidate>
+     <div class="lg-f"><label for="lem">Email address</label><div class="lg-i"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="lem" type="email" placeholder="name@company.com" autocomplete="username"></div></div>
+     <div class="lg-f"><label for="lpw">Password</label><div class="lg-i"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="lpw" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="eye" id="leye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="lg-caps" id="lcaps" hidden>Caps Lock is on</div></div>
+     <div class="lg-row"><label class="lg-chk"><input type="checkbox" id="lrem" checked><span>Remember me</span></label><button type="button" class="lg-lnk" id="lforgot">Forgot password?</button></div>
+     <div class="lg-err" id="lerr" role="alert"></div>
+     <button class="lg-btn" id="lbtn" type="submit"><span class="t">Sign in</span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="sp"></i><b class="ck">&#10003;</b></button>
+    </form>
+    <div class="lg-or"><span>or</span></div>
+    <button type="button" class="lg-out" id="lvf"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Verify a certificate</button>
+    <p class="lg-note"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Secure, authorised access only</p>
+   </div>
+   <div class="lg-card" id="vcard" hidden>
+    <img id="vlogo" alt="" style="display:none">
+    <div class="lg-ttl">Verify certificate</div>
+    <p class="lg-sub">Enter the Intern ID printed on the certificate (for example APL-2026-01) to confirm that it is genuine.</p>
+    <form id="vform" novalidate>
+     <div class="lg-f"><label for="vnum">Intern ID</label><div class="lg-i"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="vnum" type="text" placeholder="e.g. APL-2026-01" autocomplete="off" autocapitalize="characters"></div></div>
+     <div class="lg-err" id="verr" role="alert"></div>
+     <button class="lg-btn" id="vbtn" type="submit"><span class="t">Verify certificate</span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="sp"></i><b class="ck">&#10003;</b></button>
+    </form>
+    <div id="vres"></div>
+    <button type="button" class="lg-lnk pc" id="vback">&larr; Back to sign in</button>
+   </div>
+  </section>
+ </div>
 </div>
 <div class="wrap" id="app" hidden>
  <header class="appbar">
@@ -633,7 +794,7 @@ select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;
  <div class="main">
   <aside class="side">
    <details class="sc" open><summary><span class="ic c1"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span class="tt"><b>Intern details</b><small>Name, role, dates &amp; stipend</small></span></summary><div class="sb">
-    <div class="f"><label>Intern name</label><input id="name" value="Rahul Patil" placeholder="Full name"></div>
+    <div class="f"><label>Intern name</label><input id="name" value="" placeholder="Full name"></div>
     <div class="f"><label>Role / position</label><input id="role" value="Web Development Intern"></div>
     <div class="g2"><div class="f"><label>Start date</label><input type="date" id="start"></div><div class="f"><label>End date</label><input type="date" id="end"></div></div>
     <div class="g2"><div class="f"><label>Stipend (per month)</label><input id="stip" value="10,000"></div><div class="f"><label>Document date</label><input type="date" id="issue"></div></div>
@@ -649,6 +810,7 @@ select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;
     <div class="g2"><div class="f"><label>Signatory name</label><input id="sg" value="" placeholder="Optional"></div><div class="f"><label>Designation</label><input id="sd" value="HR Manager"></div></div>
     <div class="f"><label>Udyam registration no.</label><input id="udy" value="UDYAM-MH-26-1138302"></div>
     <div class="f"><label>Tagline</label><input id="tag" value="Elevate • Innovate • Excel"></div>
+    <div class="f"><label>Support contact (email or phone)</label><input id="sup" value="" placeholder="support@yourcompany.com"></div>
    </div></details>
    <details class="sc" open><summary><span class="ic c3"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></span><span class="tt"><b>Verification</b><small>Auto-save &amp; online certificate lookup</small></span></summary><div class="sb">
     <button class="sec" id="svb" type="button">Save for verification</button>
@@ -658,12 +820,14 @@ select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;
     <div class="st">1. Download the template and fill one row per intern.<br>2. Upload it, check the count, then press Import all.</div>
     <button class="sec" id="btpl" type="button">Download template</button>
     <div class="f"><label>Excel / CSV file</label><input type="file" id="bfile" accept=".xlsx,.xls,.csv"></div>
+    <label class="chk2"><input type="checkbox" id="bpub"> Publish certificates immediately (interns can verify at once)</label>
     <div class="st" id="bsum"></div>
     <div class="pb" id="bpb" hidden><i id="bpi"></i></div>
     <div class="g2"><button class="sec" id="bgo" type="button" disabled>Import all</button><button class="sec" id="bcsv" type="button" disabled>Download ID list</button></div>
     <button class="sec" id="bofr" type="button" disabled>Download all offer letters (ZIP)</button>
    </div></details>
-   <details class="sc"><summary><span class="ic c5"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2.2.6 4 2.2 4 5.2"/></svg></span><span class="tt"><b>Saved interns</b><small>Search, edit &amp; download PDFs</small></span></summary><div class="sb"><button class="sec" id="lload" type="button">Open all records</button><div class="st">View, search, edit, download or delete every saved certificate.</div><input id="lq" hidden><div id="llist" hidden></div></div></details>
+   <details class="sc"><summary><span class="ic c5"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2.2.6 4 2.2 4 5.2"/></svg></span><span class="tt"><b>Saved interns</b><small>Search, edit &amp; download PDFs</small></span></summary><div class="sb"><button class="sec" id="lload" type="button">Open all records</button>
+    <div class="g2"><button class="sec" id="bkp" type="button">Download backup</button><button class="sec" id="rst" type="button">Restore backup</button></div><input type="file" id="rst2" accept=".json" hidden><div class="st">View, search, edit, download or delete every saved certificate.</div><input id="lq" hidden><div id="llist" hidden></div></div></details>
   </aside>
   <section class="view">
    <div class="hello"><div><b>Welcome back</b><span id="hdate"></span></div><span class="pill" id="spill"><i></i><span id="spt">Auto-save on</span></span></div>
@@ -672,14 +836,14 @@ select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;
     <div class="kp k1c" style="animation-delay:.05s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></span><div class="kl">Certificates issued</div><div class="kv" id="k1">&ndash;</div><div class="ks">Saved in database</div></div>
     <div class="kp k2c" style="animation-delay:.12s"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div class="kl">This month</div><div class="kv" id="k2">&ndash;</div><div class="ks" id="k2s">New certificates</div></div>
     <div class="kp k3c" style="animation-delay:.19s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div class="kl">Latest certificate</div><div class="kv" id="k3" style="font-size:19px;padding-top:6px">&ndash;</div><div class="ks" id="k3s">&nbsp;</div></div>
-    <div class="kp k4c" style="animation-delay:.26s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><div class="kl">Verification</div><div class="kv" id="k4" style="font-size:19px;padding-top:6px">&ndash;</div><div class="ks">Lookup by certificate number</div></div>
+    <div class="kp k4c" style="animation-delay:.26s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><div class="kl">Verification</div><div class="kv" id="k4" style="font-size:19px;padding-top:6px">&ndash;</div><div class="ks" id="k4s">Lookup by certificate number</div></div>
    </div>
    <div id="ebar" class="ebar" hidden><span>Editing <b id="ebn"></b> &middot; <code id="ebi"></code> &mdash; changes update this record, no duplicate is created.</span><button id="ebx" type="button">Done</button></div>
    <div id="vstudio">
    <div class="tb">
     <div class="seg"><button id="t1" class="on">Offer letter</button><button id="t2">Certificate</button></div>
     <div class="zc"><button class="zb" id="zout" type="button" aria-label="Zoom out">&minus;</button><span class="zv" id="zv">100%</span><button class="zb" id="zin" type="button" aria-label="Zoom in">+</button><button class="zb" id="zfit" type="button" style="width:auto;padding:0 10px;font-size:12px">Fit</button></div>
-    <div class="tbr"><span class="st" id="dls"></span><button class="go" id="pr">Download PDF</button></div>
+    <div class="tbr"><span class="st" id="dls"></span><button class="go" id="dlB" type="button">Download PDF</button><span class="stchip nw" id="stchip" hidden>Not saved</span><button class="sec2" id="drfB" type="button" title="Download the certificate PDF but keep it unpublished. Interns will see approval pending when they verify." hidden>Without publish</button><button class="go" id="pubB" type="button" hidden title="Make this certificate verifiable online and download the PDF.">Publish certificate</button><button id="pr" type="button" hidden></button></div>
    </div>
    <div class="stage"><div id="zw"><div id="paper"></div></div></div>
    </div>
@@ -687,13 +851,16 @@ select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;
     <div class="rtop">
      <div class="rs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="rq" placeholder="Search by name, role or Intern ID"></div>
      <select id="rsort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Name A&ndash;Z</option></select>
+     <select id="rflt"><option value="">All records</option><option value="published">Published</option><option value="draft">Drafts</option></select>
+     <button class="gld" id="rpall" type="button" hidden>Publish all drafts</button>
+     <button class="gld" id="rpub" type="button" hidden>Publish selected</button>
      <span class="sync" id="sync"><i></i><span id="synct">Not synced</span><button id="rref" type="button">Refresh</button></span>
      <button class="sec2" id="rexp" type="button">Export CSV</button>
      <button class="gld" id="rofr" type="button" hidden>Download offer letters</button>
      <button class="sec2" id="rselall" type="button" hidden></button>
      <button class="dang" id="rdelsel" type="button" hidden>Delete selected</button>
     </div>
-    <div class="rtable"><table><thead><tr><th><input type="checkbox" id="rall" aria-label="Select all"></th><th>Intern</th><th>Role</th><th>Period</th><th>Intern ID</th><th>Status</th><th class="ar">Actions</th></tr></thead><tbody id="rbody"></tbody></table></div>
+    <div class="rtable"><table><thead><tr><th><input type="checkbox" id="rall" aria-label="Select all"></th><th>Intern</th><th>Role</th><th>Period</th><th>Intern ID</th><th>Certificate</th><th class="ar">Actions</th></tr></thead><tbody id="rbody"></tbody></table></div>
     <div class="rfoot"><span id="rinfo"></span><div><button class="sec2" id="rprev" type="button">Previous</button><button class="sec2" id="rnext" type="button">Next</button></div></div>
    </div>
    <div class="mdl" id="mdl" hidden><div class="mbox"><div class="mic"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div><b>Delete certificate?</b><p id="mtx"></p><div class="mbt"><button class="sec2" id="mno" type="button">Cancel</button><button class="dang" id="myes" type="button">Delete</button></div></div></div>
@@ -715,14 +882,14 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function fd(v){if(!v)return '__________';var d=new Date(v+'T00:00:00');return d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
 function iso(d){return d.toISOString().slice(0,10)}
 function newId(){var y=new Date().getFullYear(),mx=0;(window.ALL||[]).forEach(function(r){var m=/^APL-(\d{4})-(\d+)$/.exec(r.cid||'');if(m&&+m[1]===y&&+m[2]>mx)mx=+m[2]});var n=mx+1;return 'APL-'+y+'-'+(n<10?'0'+n:n)}
-var ids=['name','role','start','end','stip','issue','mgr','wmode','cid','co','addr','sg','sd','tag','udy'];
+var ids=['name','role','start','end','stip','issue','mgr','wmode','cid','co','addr','sg','sd','tag','udy','sup'];
 var t=new Date(),e=new Date();e.setMonth(e.getMonth()+3);
 $('start').value=iso(t);$('end').value=iso(e);$('issue').value=iso(t);$('cid').value=newId();
-try{var s=JSON.parse(localStorage.getItem('co3')||'null');if(s){['co','addr','sg','sd','tag'].forEach(function(k){if(s[k])$(k).value=s[k]})}}catch(x){}
+try{var s=JSON.parse(localStorage.getItem('co3')||'null');if(s){['co','addr','sg','sd','tag','sup'].forEach(function(k){if(s[k])$(k).value=s[k]})}}catch(x){}
 function dur(){var a=new Date($('start').value),b=new Date($('end').value);var d=Math.round((b-a)/864e5)+1;if(!(d>0))return '-';var n;if(d>=45){n=Math.round(d/30.4);return n+(n===1?' month':' months')}n=Math.ceil(d/7);return n+(n===1?' week':' weeks')}
 function render(){
- var v={};ids.forEach(function(k){v[k]=esc($(k).value)});
- try{localStorage.setItem('co3',JSON.stringify({co:$('co').value,addr:$('addr').value,sg:$('sg').value,sd:$('sd').value,tag:$('tag').value}))}catch(x){}
+ var v={};ids.forEach(function(k){v[k]=esc($(k).value)});if(!v.name)v.name='Intern Name';
+ try{localStorage.setItem('co3',JSON.stringify({co:$('co').value,addr:$('addr').value,sg:$('sg').value,sd:$('sd').value,tag:$('tag').value,sup:$('sup').value}))}catch(x){}
  var th=THEMES[$('th').value]||THEMES.apex;for(var k in th)$('paper').style.setProperty('--'+k,th[k]);
  var lg=logoData?'<img src="'+logoData+'" alt="">':'<div class="co">'+v.co+'</div>';
  var wm=logoData?'<div class="wmk"><img src="'+logoData+'" alt=""></div>':'';
@@ -749,7 +916,7 @@ function render(){
   '<div class="s1"><div class="ctop">'+lg+'</div><div class="c1">CERTIFICATE</div>'+ribbon(th,'OF INTERNSHIP')+'</div>'+
   '<div class="s2"><p class="pre">This certificate is proudly presented to</p><div class="nmx">'+v.name+'</div>'+divider(th.g)+
   '<p class="tx">for successfully completing the '+(v.wmode?v.wmode.toLowerCase()+' ':'')+'internship program at <b>'+v.co+'</b>, demonstrating dedication, professionalism and a commitment to excellence.</p>'+
-  '<div class="meta3"><div><small>Role</small><b>'+v.role+'</b></div><div><small>Duration</small><b>'+dur()+'</b></div><div><small>Period</small><b>'+fs($('start').value)+' &ndash; '+fs($('end').value)+'</b></div></div></div>'+
+  '<div class="meta3"><div><small>Role</small><b style="font-size:'+(v.role.length>34?11:v.role.length>26?12:13)+'px">'+v.role+'</b></div><div><small>Duration</small><b>'+dur()+'</b></div><div><small>Period</small><b>'+fs($('start').value)+' &ndash; '+fs($('end').value)+'</b></div></div></div>'+
   '<div class="sgr"><div><div class="dtx">'+fd($('issue').value)+'</div><div class="sl">Date of Issue</div></div>'+
   '<div class="seal2">'+sealSvg2(th)+'</div>'+
   '<div>'+sgm(v.sg)+'<div class="sl">'+nm+v.sd+'<small class="as">Authorised Signatory</small></div></div></div>'+
@@ -757,7 +924,7 @@ function render(){
   '<div class="cmid"><div class="tg">'+v.tag+'</div><div class="vnt">This certificate can be verified online by entering the Intern ID on the verification page.</div></div>'+
   '<div class="msb">'+(v.udy?'<img class="ms2" src="'+msmeData+'" alt=""><div class="ud"><b>MSME Registered</b><br>Udyam Reg. No.<br>'+v.udy+'</div>':'')+'</div></div></div></div></div>';
  }
- $('paper').innerHTML=h;
+ $('paper').innerHTML=h;try{fitCert();updChip();updBtns()}catch(x){}
 }
 function setMode(m){mode=m;$('t1').className=m==='offer'?'on':'';$('t2').className=m==='cert'?'on':'';render()}
 $('t1').onclick=function(){setMode('offer')};$('t2').onclick=function(){setMode('cert')};
@@ -794,7 +961,7 @@ try{if(sessionStorage.getItem('ax_ok')==='1'){authed=true;$('login').hidden=true
 var BASE='https://claude.ai/artifact/LcQfsZTsy8Qs1Hhpk6fz7e';
 $('vlogo').src=logoData;$('alogo').src=logoData;
 function getDb(){return(window.claude&&claude.use)?claude.use('db').catch(function(){return null}):Promise.resolve(null)}
-function recFromInputs(){var r={};['name','role','start','end','issue','mgr','wmode','cid','co','addr','sg','sd','tag','udy'].forEach(function(k){r[k]=$(k).value.trim()});r.dur=dur();r.num=r.cid.replace(/\D/g,'').slice(-6);r.ts=Date.now();return r}
+function recFromInputs(){var r={};['name','role','start','end','issue','mgr','wmode','cid','co','addr','sg','sd','tag','udy','sup'].forEach(function(k){r[k]=$(k).value.trim()});r.dur=dur();r.num=r.cid.replace(/\D/g,'').slice(-6);r.ts=Date.now();return r}
 function liUrl(r){var d=new Date(r.issue+'T00:00:00'),y=d.getFullYear()||new Date().getFullYear(),m=(d.getMonth()+1)||1;return 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name='+encodeURIComponent((r.wmode?r.wmode+' ':'')+'Internship - '+r.role)+'&organizationName='+encodeURIComponent(r.co)+'&issueYear='+y+'&issueMonth='+m+'&certUrl='+encodeURIComponent(BASE+'#'+r.cid)+'&certId='+encodeURIComponent(r.cid)}
 function saveRec_old(){return getDb().then(function(db){if(!db)throw{code:'nodb'};var r=recFromInputs();if(!r.name||!/^[A-Za-z0-9-]+$/.test(r.cid))throw{code:'bad'};return db.doc('certs/'+r.cid).set(r).then(function(){return r})})}
 function showSaved(r){$('svs').innerHTML='Saved &#10003; Certificate <b>'+esc(r.cid)+'</b> is now verifiable.<br>Edits update this same record (no duplicates). Press <b>New intern</b> to add another person.<br>Verification link:<br><b>'+esc(BASE+'#'+r.cid)+'</b><br><a href="'+esc(liUrl(r))+'" target="_blank" rel="noopener noreferrer">Add to LinkedIn profile</a>'}
@@ -820,7 +987,7 @@ function doVerify(){var raw=$('vnum').value.trim().toUpperCase();$('verr').textC
  getDb().then(function(db){if(!db)throw{code:'nodb'};
   if(/^\d{6}$/.test(raw))return db.collection('certs').where('num','==',raw).get().then(function(q){return q.docs.length?q.docs[0].data():null});
   return db.doc('certs/'+raw).get().then(function(d){return d.exists?d.data():null})})
- .then(function(r){setTimeout(function(){if(!r)verr(MODE==='local'?'No matching certificate on this device. Online verification needs shared storage, so please open this page inside Claude to verify.':'No certificate found for this number. Please check it and try again.');else showRec(r)},450)})
+ .then(function(r){setTimeout(function(){if(!r)verr(MODE==='local'?'No matching certificate on this device. Online verification needs shared storage, so please open this page inside Claude to verify.':'No certificate found for this number. Please check it and try again.');else if(r.status==='draft')showPending(r);else showRec(r)},450)})
  .catch(function(e){verr(e&&e.code==='nodb'?'Verification needs you to be signed in to Claude. Please sign in and open this link again.':'Could not verify right now. Please try again.')})}
 function dlCert(){if(!VREC)return;snap={};ids.forEach(function(k){snap[k]=$(k).value});ids.forEach(function(k){if(VREC[k]!==undefined)$(k).value=VREC[k]});pm=mode;mode='cert';$('app').hidden=false;render();document.title='Internship Certificate - '+VREC.name;window.print()}
 window.addEventListener('afterprint',function(){if(!snap)return;ids.forEach(function(k){$(k).value=snap[k]});snap=null;$('app').hidden=!authed;setMode(pm)});
@@ -834,7 +1001,7 @@ function dlErr(e){var c=e&&e.code;return c==='declined'?'Download cancelled.':c=
 function pdfDownload(fn){
  if(!window.html2canvas||!window.jspdf)return Promise.reject({code:'nolib'});
  var fr=(document.fonts&&document.fonts.ready)||Promise.resolve();
- return fr.then(function(){var zw=$('zw'),oz=zw.style.zoom;try{zw.getAnimations().forEach(function(a){a.finish()})}catch(x){}zw.style.zoom=1;return html2canvas($('paper'),{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,width:794,height:1123,scrollX:0,scrollY:0}).then(function(c){zw.style.zoom=oz;return c},function(e){zw.style.zoom=oz;throw e})})
+ return fr.then(function(){var zw=$('zw'),oz=zw.style.zoom;try{zw.getAnimations().forEach(function(a){a.finish()})}catch(x){}zw.style.zoom=1;try{fitCert()}catch(x){}return html2canvas($('paper'),{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,width:794,height:1123,scrollX:0,scrollY:0}).then(function(c){zw.style.zoom=oz;return c},function(e){zw.style.zoom=oz;throw e})})
  .then(function(c){var pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',0,0,210,297);return pdf.output('blob')})
  .then(function(blob){
   var P=(window.claude&&claude.use)?claude.use('downloads').catch(function(){return null}):Promise.resolve(null);
@@ -882,7 +1049,7 @@ function setP(n,t){$('bpi').style.width=(t?n/t*100:0)+'%';$('bsum').textContent=
 $('bgo').onclick=function(){var todo=BULK.filter(function(x){return !x.ok&&!x.skip});if(!todo.length)return;var b=this;b.disabled=true;$('bfile').disabled=true;$('bpb').hidden=false;setP(0,todo.length);
  getDb().then(function(db){if(!db)throw{code:'nodb'};
   return db.collection('certs').limit(1000).get().then(function(q){var used={};q.docs.forEach(function(d){var x=d.data();if(x&&x.num)used[x.num]=1});BULK.forEach(function(x){if(x.rec.num)used[x.rec.num]=1});var yr=new Date().getFullYear();var seen={};q.docs.forEach(function(d){var x=d.data();if(x)seen[keyOf(x)]=1});todo=todo.filter(function(x){var k=keyOf(x.rec);if(seen[k]){x.skip=true;return false}seen[k]=1;return true});
-   var mx=0;q.docs.forEach(function(d){var x=d.data(),m=x&&/^APL-(\d{4})-(\d+)$/.exec(x.cid||'');if(m&&+m[1]===yr&&+m[2]>mx)mx=+m[2]});todo.forEach(function(x){if(!x.rec.cid){mx++;x.rec.cid='APL-'+yr+'-'+(mx<10?'0'+mx:mx);x.rec.num=x.rec.cid.replace(/\D/g,'').slice(-6)}});
+   var mx=0;q.docs.forEach(function(d){var x=d.data(),m=x&&/^APL-(\d{4})-(\d+)$/.exec(x.cid||'');if(m&&+m[1]===yr&&+m[2]>mx)mx=+m[2]});todo.forEach(function(x){if(!x.rec.cid){mx++;x.rec.cid='APL-'+yr+'-'+(mx<10?'0'+mx:mx);x.rec.num=x.rec.cid.replace(/\D/g,'').slice(-6)}});todo.forEach(function(x){x.rec.status=$('bpub').checked?'published':'draft'});
    return pool(todo,5,function(x){x.rec.ts=Date.now();return writeRetry(db,x.rec).then(function(){x.ok=true})},function(n){setP(n,todo.length)})})})
  .then(function(fails){var ok=BULK.filter(function(x){return x.ok}).length;$('bsum').textContent=ok+' of '+BULK.length+' interns saved.'+(BULK.some(function(x){return x.skip})?' '+BULK.filter(function(x){return x.skip}).length+' duplicates skipped (already saved).':'')+(fails.length?' '+fails.length+' failed. Press Retry to try them again.':' All done. Now download the ID list.');b.textContent=fails.length?'Retry failed':'Import all';b.disabled=!fails.length;$('bcsv').disabled=!ok;$('bofr').disabled=!ok;$('bfile').disabled=false;loadStats()})
  .catch(function(e){$('bsum').textContent=e&&e.code==='nodb'?'Importing needs a Claude sign-in with edit access to this page.':'Import stopped. Please try again.';b.disabled=false;$('bfile').disabled=false})};
@@ -951,11 +1118,11 @@ function guardRec(r){var ex=ALL.filter(function(x){return x.cid===r.cid})[0];
  var k=keyOf(r),d=ALL.filter(function(x){return x.cid!==r.cid&&keyOf(x)===k})[0];
  if(d)return{code:'dup',msg:d.name+' with the same dates is already saved ('+d.cid+'). Open it from All records to edit instead of creating a duplicate.'};return null}
 function upsertAll(r){var i=-1;ALL.forEach(function(x,j){if(x.cid===r.cid)i=j});if(i>-1)ALL[i]=r;else ALL.unshift(r);$('rcnt').textContent=ALL.length}
-function saveRec(retry){return getDb().then(function(db){if(!db)throw{code:'nodb'};var r=recFromInputs();if(!r.name||!/^[A-Za-z0-9-]+$/.test(r.cid))throw{code:'bad'};
- var g=guardRec(r);if(g)throw g;var ex=ALL.filter(function(x){return x.cid===r.cid})[0];if(ex&&ex.ts)r.ts=ex.ts;
+function saveRec(retry,forceStatus){return getDb().then(function(db){if(!db)throw{code:'nodb'};var r=recFromInputs();if(!r.name||!/^[A-Za-z0-9-]+$/.test(r.cid))throw{code:'bad'};
+ var g=guardRec(r);if(g)throw g;var ex=ALL.filter(function(x){return x.cid===r.cid})[0];if(ex&&ex.ts)r.ts=ex.ts;r.status=forceStatus||(ex?(ex.status||'published'):'draft');
  var chk=(boundCid===r.cid||ex)?Promise.resolve(false):db.doc('certs/'+r.cid).get().then(function(d){return d.exists});
  return chk.then(function(e){
-  if(e){if(retry)throw{code:'idused',msg:'ID '+r.cid+' is already used. Press "New intern" to get the next ID.'};return fetchAll().then(function(){$('cid').value=newId();render();return saveRec(true)})}
+  if(e){if(retry)throw{code:'idused',msg:'ID '+r.cid+' is already used. Press "New intern" to get the next ID.'};return fetchAll().then(function(){$('cid').value=newId();render();return saveRec(true,forceStatus)})}
   return db.doc('certs/'+r.cid).set(r).then(function(){boundCid=r.cid;upsertAll(r);saveCache();if(!$('vrecs').hidden)renderRecs();return r})})})}
 function trySave(){setSave('saving');return saveRec().then(function(r){showSaved(r);setSave('saved',r.cid)}).catch(function(e){setSave('error');if(e&&e.msg)toast(e.msg,'err')})}
 $('cid').readOnly=true;
@@ -966,12 +1133,12 @@ function showView(v){var rec=v==='records';$('vstudio').classList.toggle('off',r
 $('nvS').onclick=function(){showView('studio')};$('nvR').onclick=function(){showView('records')};$('lload').onclick=function(){showView('records')};
 function ini(n){var p=String(n||'?').trim().split(/\s+/);return((p[0]||'?').charAt(0)+(p[1]?p[1].charAt(0):'')).toUpperCase()}
 function hue(n){var h=0;String(n).split('').forEach(function(c){h=(h*31+c.charCodeAt(0))%360});return h}
-function filtered(){var q=$('rq').value.trim().toLowerCase(),m=$('rsort').value,res=ALL.filter(function(r){return !q||[r.name,r.role,r.cid].join(' ').toLowerCase().indexOf(q)>-1});
+function filtered(){var q=$('rq').value.trim().toLowerCase(),m=$('rsort').value,res=ALL.filter(function(r){return (!q||[r.name,r.role,r.cid].join(' ').toLowerCase().indexOf(q)>-1)&&(!$('rflt').value||(r.status||'published')===$('rflt').value)});
  res.sort(function(a,b){return m==='az'?String(a.name).localeCompare(String(b.name)):m==='old'?(a.ts||0)-(b.ts||0):(b.ts||0)-(a.ts||0)});return res}
 function updSel(){var n=Object.keys(SEL).length,f=filtered().length;$('rdelsel').hidden=!n;$('rdelsel').textContent='Delete selected ('+n+')';$('rofr').hidden=!n;$('rofr').textContent='Download offer letters ('+n+')';$('rselall').hidden=!(n&&n<f);$('rselall').textContent='Select all '+f}
 function renderRecs(){var res=filtered(),pages=Math.max(1,Math.ceil(res.length/RS)),h='';if(RP>pages)RP=pages;var sl=res.slice((RP-1)*RS,RP*RS);
  if(!res.length){if(LOADING&&!ALL.length){for(var z=0;z<6;z++)h+='<tr class="skr"><td colspan="7"><div class="skl"></div></td></tr>'}else h='<tr><td colspan="7" class="empty">'+(ALL.length?'No records match your search.':(LOADERR?'Could not load records. <button class="sec2" id="rretry" type="button">Retry</button>':'No certificates saved yet. Create one in the studio or use bulk import.'))+'</td></tr>'}
- sl.forEach(function(r){var c=esc(r.cid);h+='<tr><td><input type="checkbox" class="rk" data-c="'+c+'"'+(SEL[r.cid]?' checked':'')+'></td><td><div class="who"><span class="av" style="--h:'+hue(r.name)+'">'+esc(ini(r.name))+'</span><div><b>'+esc(r.name)+'</b><small>'+esc(r.wmode||'')+'</small></div></div></td><td>'+esc(r.role||'\u2014')+'</td><td>'+esc(fs(r.start))+' &ndash; '+esc(fs(r.end))+'<small>'+esc(r.dur||'')+'</small></td><td><code>'+c+'</code></td><td><span class="chip2">Verified</span></td><td class="act"><button data-a="edit" data-c="'+c+'">Edit</button><button data-a="pdf" data-c="'+c+'">PDF</button><button class="del" data-a="del" data-c="'+c+'">Delete</button></td></tr>'});
+ sl.forEach(function(r){var c=esc(r.cid);h+='<tr><td><input type="checkbox" class="rk" data-c="'+c+'"'+(SEL[r.cid]?' checked':'')+'></td><td><div class="who"><span class="av" style="--h:'+hue(r.name)+'">'+esc(ini(r.name))+'</span><div><b>'+esc(r.name)+'</b><small>'+esc(r.wmode||'')+'</small></div></div></td><td>'+esc(r.role||'\u2014')+'</td><td>'+esc(fs(r.start))+' &ndash; '+esc(fs(r.end))+'<small>'+esc(r.dur||'')+'</small></td><td><code>'+c+'</code></td><td>'+stChip(r)+'</td><td class="act"><button data-a="pub" data-c="'+c+'">'+((r.status||'published')==='draft'?'Publish':'Unpublish')+'</button><button data-a="edit" data-c="'+c+'">Edit</button><button data-a="pdf" data-c="'+c+'">PDF</button><button class="del" data-a="del" data-c="'+c+'">Delete</button></td></tr>'});
  $('rbody').innerHTML=h;$('rinfo').textContent=res.length?'Showing '+((RP-1)*RS+1)+'\u2013'+Math.min(RP*RS,res.length)+' of '+res.length+' records':'0 records';$('rprev').disabled=RP<=1;$('rnext').disabled=RP>=pages;$('rcnt').textContent=ALL.length;$('rall').checked=false;updSel()}
 function byCid(c){return ALL.filter(function(r){return r.cid===c})[0]}
 $('rq').addEventListener('input',function(){RP=1;renderRecs()});$('rsort').onchange=function(){RP=1;renderRecs()};
@@ -987,7 +1154,7 @@ function doDel(list){getDb().then(function(db){if(!db)throw 0;return pool(list,5
 $('rdelsel').onclick=function(){var l=Object.keys(SEL).map(byCid).filter(Boolean);if(l.length)askDel(l)};
 $('rbody').addEventListener('click',function(e){var k=e.target.closest('.rk');if(k){if(k.checked)SEL[k.dataset.c]=1;else delete SEL[k.dataset.c];updSel();return}
  var b=e.target.closest('button');if(!b)return;var r=byCid(b.dataset.c);if(!r)return;
- if(b.dataset.a==='edit')startEdit(r);else if(b.dataset.a==='del')askDel([r]);
+ if(b.dataset.a==='edit')startEdit(r);else if(b.dataset.a==='pub')setStatus([r],(r.status||'published')==='draft'?'published':'draft');else if(b.dataset.a==='del')askDel([r]);
  else{b.disabled=true;b.textContent='...';dlRec(r).then(function(){b.disabled=false;b.textContent='PDF'})}});
 $('rexp').onclick=function(){var rows=[['Name','Role','Start date','End date','Duration','Work mode','Intern ID','Verification link']];filtered().forEach(function(r){rows.push([r.name,r.role,r.start,r.end,r.dur,r.wmode,r.cid,BASE+'#'+r.cid])});saveBlob('All_Interns_Records.csv',new Blob([toCsv(rows)],{type:'text/csv'})).catch(function(){})};
 function showRec(r){VREC=r;
@@ -1074,11 +1241,54 @@ $('mrs').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileRead
 $('mup').onclick=function(){var b=this;b.disabled=true;var items=LOC.certs().filter(function(r){return !byCid(r.cid)});
  getDb().then(function(db){return pool(items,5,function(r){return writeRetry(db,r)},function(n){$('mbt').textContent='Uploading '+n+' of '+items.length+'\u2026'})}).then(function(f){b.disabled=false;if(!f.length){LOC.clear();toast('Uploaded '+items.length+' records to the cloud.','ok')}else toast(f.length+' failed. Please try again.','err');setModeUI();loadStats()}).catch(function(){b.disabled=false;toast('Upload failed. Please try again.','err')})};
 /* ===== motion helpers ===== */
-document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.lbtn,.go,.gld,.dang,.pout');if(!b||b.disabled)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650)});
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.lbtn,.go,.gld,.dang,.pout,.lg-btn,.lg-out');if(!b||b.disabled)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650)});
 (function(){var o=setMode;setMode=function(m){o(m);var z=$('zw');z.classList.remove('sw');void z.offsetWidth;z.classList.add('sw')}})();
 (function(){var o=showView;showView=function(v){o(v);var e=$(v==='records'?'vrecs':'vstudio');e.classList.remove('vin');void e.offsetWidth;e.classList.add('vin')}})();
 try{var lp=$('lpart');if(lp&&document.querySelector('.lbrand'))document.querySelector('.lbrand').appendChild(lp)}catch(x){}
 window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&(r.code||r.msg))return;try{toast('Something went wrong. Please try again.','err')}catch(x){}});
+function bkName(){return 'ApexLark_Backup_'+new Date().toISOString().slice(0,10)+'.json'}
+function backupAll(){toast('Preparing backup\u2026');return fetchAll().catch(function(){}).then(function(){var o={};ALL.forEach(function(r){o['certs/'+r.cid]=r});return saveBlob(bkName(),new Blob([JSON.stringify(o)],{type:'application/json'}))}).then(function(){toast('Backup downloaded ('+ALL.length+' records).','ok')}).catch(function(){toast('Could not create the backup.','err')})}
+function restoreObj(obj){var items=Object.keys(obj||{}).filter(function(k){return k.indexOf('certs/')===0&&obj[k]&&obj[k].cid&&/^[A-Za-z0-9-]+$/.test(obj[k].cid)}).map(function(k){return obj[k]});
+ if(!items.length){toast('No records were found in this file.','err');return Promise.resolve()}
+ toast('Restoring '+items.length+' records\u2026');
+ return fetchAll().catch(function(){}).then(function(){var have={};ALL.forEach(function(r){have[r.cid]=1});var todo=items.filter(function(r){return !have[r.cid]}),skip=items.length-todo.length;
+  return getDb().then(function(db){return pool(todo,5,function(r){return writeRetry(db,r)},function(){})}).then(function(f){return loadStats().then(function(){toast((todo.length-f.length)+' restored'+(skip?', '+skip+' already existed':'')+(f.length?', '+f.length+' failed':'')+'.',f.length?'err':'ok')})})})}
+function onRestoreFile(){var f=this.files[0],inp=this;if(!f)return;var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(r.result)}catch(e){toast('This backup file could not be read.','err');return}restoreObj(o)};r.readAsText(f);inp.value=''}
+$('bkp').onclick=backupAll;$('rst').onclick=function(){$('rst2').click()};$('rst2').onchange=onRestoreFile;
+$('mbk').onclick=backupAll;$('mrs').onchange=onRestoreFile;
+try{var _re=localStorage.getItem('ax_email');if(_re){$('lem').value=_re;$('lrem').checked=true}}catch(x){}
+(function(){var o=showApp;showApp=function(){try{if($('lrem').checked)localStorage.setItem('ax_email',$('lem').value.trim());else localStorage.removeItem('ax_email')}catch(x){}o()}})();
+$('lpw').addEventListener('keyup',function(e){try{$('lcaps').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'))}catch(x){}});
+$('lpw').addEventListener('blur',function(){$('lcaps').hidden=true});
+(function(){var el=$('lgc'),n=0,t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(500*(1-Math.pow(1-p,3)))+(p===1?'+':'');if(p<1)requestAnimationFrame(st)}setTimeout(function(){requestAnimationFrame(st)},500)})();
+function stChip(r){return (r.status||'published')==='draft'?'<span class="chip2 dr">Draft</span>':'<span class="chip2">Published</span>'}
+function updChip(){var c=$('stchip');if(!c)return;var r=byCid($('cid').value.trim()),dr=r&&(r.status||'published')==='draft';c.className='stchip '+(!r?'nw':dr?'dr':'pb');c.textContent=!r?'Not saved':dr?'Draft':'Published'}
+(function(){var o=render;render=function(){o();updChip()}})();
+function paintK4(){var pub=ALL.filter(function(r){return (r.status||'published')!=='draft'}).length,dr=ALL.length-pub;$('k4').textContent=ALL.length?pub+' published':'Active';$('k4s').textContent=dr?dr+' pending approval':'Lookup by Intern ID';$('rpall').hidden=!dr;$('rpall').textContent='Publish all drafts ('+dr+')';updChip()}
+(function(){var o=paintStats;paintStats=function(){o();paintK4()}})();
+(function(){var o=updSel;updSel=function(){o();var n=Object.keys(SEL).length;$('rpub').hidden=!n;$('rpub').textContent='Publish selected ('+n+')'}})();
+function setStatus(list,status){getDb().then(function(db){return pool(list,5,function(r){var n=Object.assign({},r,{status:status});return writeRetry(db,n).then(function(){upsertAll(n)})},function(){})}).then(function(f){saveCache();paintStats();renderRecs();toast((list.length-f.length)+(status==='published'?' published.':' moved to draft.')+(f.length?' '+f.length+' failed.':''),f.length?'err':'ok')}).catch(function(){toast('Could not update. Please try again.','err')})}
+$('rflt').onchange=function(){RP=1;renderRecs()};
+$('rpub').onclick=function(){var l=Object.keys(SEL).map(byCid).filter(Boolean);if(l.length)setStatus(l,'published')};
+$('rpall').onclick=function(){var l=ALL.filter(function(r){return r.status==='draft'});if(!l.length)return;askBox('Publish all drafts?',l.length+' draft'+(l.length>1?'s':'')+' will become visible to interns when they verify.','Publish all',function(){setStatus(l,'published')})};
+function pubGo(status,btn){if(!$('name').value.trim()){toast('Enter the intern name first.','err');return}var t=btn.textContent;btn.disabled=true;btn.textContent='Please wait\u2026';setSave('saving');
+ saveRec(false,status).then(function(r){showSaved(r);setSave('saved',r.cid);toast(status==='published'?'Published. The intern can now verify '+r.cid+'.':'Saved without publishing. The intern will see "approval pending".','ok');
+  return pdfDownload((mode==='offer'?'Offer_Letter_':'Internship_Certificate_')+safe($('name').value)+'.pdf').catch(function(e){toast(dlErr(e),'err')})})
+ .catch(function(e){setSave('error');if(e&&e.msg)toast(e.msg,'err');else toast('Could not save. Please try again.','err')}).then(function(){btn.disabled=false;btn.textContent=t;updChip()})}
+$('pubB').onclick=function(){pubGo('published',this)};$('drfB').onclick=function(){pubGo('draft',this)};
+function showPending(r){var sup=String(r.sup||'').trim(),link='';
+ if(sup){var h=/@/.test(sup)?'mailto:'+sup:/^[+\d][\d\s()+-]{5,}$/.test(sup)?'tel:'+sup.replace(/[^\d+]/g,''):'';link=h?'<a class="vsup" href="'+esc(h)+'">Contact support: '+esc(sup)+'</a>':'<div class="vsupt">Support: '+esc(sup)+'</div>'}
+ $('vres').innerHTML='<div class="vpend"><div class="vpi"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3v4l5 5-5 5v4M17 3v4l-5 5 5 5v4"/></svg></div><div class="vpt">Admin approval pending</div><p>Intern ID <b>'+esc(r.cid)+'</b> was found, but it has not been approved by the admin yet. Please contact the support team.</p>'+link+'</div><button type="button" class="lnk" id="vagain">Verify another certificate</button>';
+ $('vform').hidden=true;$('vbtn').classList.remove('load','done');$('vagain').onclick=function(){$('vres').innerHTML='';$('vform').hidden=false;$('vnum').value='';$('vnum').focus()}}
+function updBtns(){var off=mode==='offer';$('dlB').hidden=!off;$('drfB').hidden=off;$('pubB').hidden=off;$('stchip').hidden=off}
+(function(){var o=render;render=function(){o();updBtns()}})();
+$('dlB').onclick=function(){var b=this;if(!$('name').value.trim()){toast('Enter the intern name first.','err');return}var t=b.textContent;b.disabled=true;b.textContent='Please wait\u2026';pdfDownload('Offer_Letter_'+safe($('name').value)+'.pdf').catch(function(e){toast(dlErr(e),'err')}).then(function(){b.disabled=false;b.textContent=t})};
+function fitCert(){if(mode!=='cert')return;var nm=document.querySelector('#paper .nmx');if(!nm)return;var box=nm.parentElement.clientWidth-20,fs=78;
+ nm.style.display='inline-block';nm.style.whiteSpace='nowrap';nm.style.fontSize=fs+'px';
+ while(nm.offsetWidth>box&&fs>36){fs-=2;nm.style.fontSize=fs+'px'}
+ if(nm.offsetWidth>box){nm.style.whiteSpace='normal';nm.style.display='block';nm.style.fontSize='42px'}}
+(function(){var o=render;render=function(){o();try{fitCert()}catch(x){}}})();
+try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){try{render()}catch(x){}})}catch(x){}
 render();
 </script>
 </body>
